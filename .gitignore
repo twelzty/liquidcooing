@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+data/simulations.csv
+data/initial_designs.csv
+data/proposed_*.csv
+outputs/
