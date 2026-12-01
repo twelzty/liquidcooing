@@ -1,0 +1,40 @@
+project:
+  name: liquid-cold-plate-optimization
+  description: GPR + EHVI active learning for liquid cold plate geometry
+
+# Replace null limits with actual CAD-feasible values before running.
+parameters:
+  - name: amplitude_mm
+    description: Wavy-channel amplitude
+    min: null
+    max: null
+  - name: channel_width_mm
+    description: Channel width
+    min: null
+    max: null
+  - name: channel_height_mm
+    description: Channel height
+    min: null
+    max: null
+  - name: wavelength_mm
+    description: Wavy-channel wavelength
+    min: null
+    max: null
+
+objectives:
+  - name: pressure_drop_pa
+    direction: minimize
+  - name: thermal_resistance_k_per_w
+    direction: minimize
+
+sampling:
+  n_initial: 32
+  seed: 42
+
+active_learning:
+  batch_size: 2
+  mc_samples: 128
+  num_restarts: 10
+  raw_samples: 256
+  max_iterations: 200
+  reference_point_margin_fraction: 0.10
